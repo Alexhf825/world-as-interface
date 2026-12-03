@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="./demo-materials/">
+  <meta name="description" content="Compare 3DWorld-Nav and SuperNav on the 38 paired HM3Dv2 floor exploration cases in Appendix D.3.">
+  <title>Long-horizon exploration comparisons · World as Interface</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="ui/viewer.css">
+  <link rel="stylesheet" href="../exploration.css?v=case-transitions-1">
+  <link rel="stylesheet" href="../../page-transition.css">
+  <script defer src="ui/case-transition.js?v=1"></script>
+  <script defer src="ui/app.bundle.js?v=case-transitions-1"></script>
+</head>
+<body>
+  <header>
+    <div class="archive-title">
+      <a class="back-link" href="../../#exploration"><span aria-hidden="true">←</span> Project page</a>
+      <h1>Long-horizon exploration comparisons</h1>
+      <a class="dataset-link" href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">HM3D data terms</a>
+    </div>
+    <div class="heading-row">
+      <nav id="methods" aria-label="Compare methods on the same floor">
+        <button type="button" class="method-tab" data-method="full" aria-pressed="false">3DWorld-Nav <small></small></button>
+        <button type="button" class="method-tab" data-method="supernav" aria-pressed="false">SuperNav <small></small></button>
+      </nav>
+      <span id="method-note" aria-live="polite"></span>
+    </div>
+    <div class="case-row">
+      <button id="previous-case" type="button" aria-label="Previous floor">‹</button>
+      <select id="case" aria-label="Scene and floor"></select>
+      <button id="next-case" type="button" aria-label="Next floor">›</button>
+      <span id="case-verdict" class="verdict pending" aria-live="polite">Pending review</span>
+      <span id="status">Loading</span>
+    </div>
+    <p id="selection-note" hidden aria-live="polite"></p>
+  </header>
+  <p class="replay-provenance" id="comparison-replay-note">The dataset scene is a reference backdrop for the recorded trajectories and region submissions.</p>
+  <main>
+    <section id="viewport" aria-label="3D exploration replay" aria-describedby="comparison-replay-note">
+      <div id="loading" role="status">Loading 3D scene…</div>
+      <div id="legend">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
+      <div id="playback">
+        <button id="play" type="button" aria-label="Play exploration">Play</button>
+        <input id="progress" type="range" min="0" max="1" value="1" step="any" aria-label="Exploration progress">
+        <span id="elapsed"></span>
+        <select id="speed" aria-label="Playback speed">
+          <option value="1">1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+          <option value="8" selected>8×</option>
+        </select>
+        <button id="end" type="button">Latest</button>
+      </div>
+    </section>
+    <aside>
+      <section id="video-panel" hidden>
+        <h2>Observation replay</h2>
+        <p id="observation-replay-note">Forward-facing views rendered after the run along the recorded trajectory.</p>
+        <video id="observation-video" aria-describedby="observation-replay-note" controls playsinline muted preload="auto" aria-label="Synchronized observation replay"></video>
+      </section>
+      <div class="options">
+        <label><input id="clip" type="checkbox" checked> Height clipping</label>
+        <label><input id="show-history" type="checkbox" checked> Trajectory</label>
+        <input id="show-region-names" type="checkbox" hidden>
+        <input id="show-plan" type="checkbox" hidden>
+      </div>
+      <section id="pilot-metrics" hidden>
+        <h2>Floor visibility</h2>
+        <p id="pilot-coverage"></p>
+      </section>
+      <section id="review" aria-label="Manual evaluation">
+        <h2>Manual review</h2>
+        <strong id="review-verdict" class="verdict pending">Pending review</strong>
+        <p id="review-reason" hidden></p>
+      </section>
+      <section id="agent-answer" hidden>
+        <h2>Agent response</h2>
+        <div id="answer-body"></div>
+      </section>
+      <h2 id="region-heading">Regions</h2>
+      <div id="regions"></div>
+      <section id="detail" hidden></section>
+    </aside>
+  </main>
+</body>
+</html>

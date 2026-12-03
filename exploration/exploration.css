@@ -1,0 +1,76 @@
+body {
+  color: #202124;
+  font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+}
+
+header { padding-inline: clamp(1rem, 2.8vw, 2.5rem); }
+
+.archive-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  row-gap: .35rem;
+}
+
+.archive-title h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.archive-title a {
+  color: #51565a;
+  text-decoration: none;
+  font-size: .85rem;
+}
+
+.archive-title a:hover { text-decoration: underline; }
+.back-link { display: inline-flex; align-items: center; gap: .35rem; }
+.dataset-link { margin-inline-start: auto; }
+
+#methods { border-radius: 1.5rem; }
+.method-tab { border-radius: 1.1rem; }
+.method-tab[aria-pressed="true"] { font-weight: 650; }
+
+.replay-provenance {
+  flex: none;
+  margin: 0;
+  padding: .55rem 1rem;
+  color: #505960;
+  font-size: .8rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+#viewport .previous-replay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+#viewport :is(#loading, #legend, #playback) { z-index: 2; }
+
+#loading[data-switching] {
+  top: 16px;
+  right: 16px;
+  left: auto;
+  transform: none;
+  padding: 7px 10px;
+  font-size: .8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #loading[data-switching] { animation: .18s ease .15s both replay-loading-in; }
+  #methods .method-tab, .case-row > button {
+    transition: background-color .18s ease, box-shadow .18s ease, color .18s ease;
+  }
+  @keyframes replay-loading-in {
+    from { opacity: 0; transform: translateY(-4px); }
+  }
+}
+
+:focus-visible { outline: 2px solid #06788a; outline-offset: 3px; }

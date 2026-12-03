@@ -2,7 +2,149 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>World as Interface</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="3DWorld-Nav gives frontier agents a persistent, interactive 3D world for embodied navigation.">
+  <meta name="theme-color" content="#ffffff">
+  <title>World as Interface · 3DWorld-Nav</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=research-sections-6">
+  <link rel="stylesheet" href="page-transition.css">
+  <script defer src="site.js"></script>
 </head>
-<body></body>
+<body>
+  <main>
+    <section class="shell hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">World as Interface</h1>
+        <p class="subtitle">Unlocking Frontier Agents for Embodied Navigation through Interactive 3D Worlds</p>
+        <p class="hero-authors">
+          <span>Haifei Liu<sup>1</sup></span>
+          <span>Peiyao Zhao<sup>1</sup></span>
+          <span>Shuhan Guo<sup>1</sup></span>
+          <span>Yaqing Wang<sup>2</sup></span>
+        </p>
+        <p class="hero-affiliations">
+          <span><sup>1</sup> Tsinghua University</span>
+          <span><sup>2</sup> Beijing Institute of Mathematical Sciences and Applications (BIMSA)</span>
+        </p>
+        <div class="actions" role="group" aria-label="Project resources">
+          <span class="button resource-placeholder">
+            <svg class="resource-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/>
+            </svg>
+            arXiv <span aria-hidden="true">—</span><span class="visually-hidden"> pending</span>
+          </span>
+          <span class="button resource-placeholder">
+            <svg class="resource-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+            Code <span aria-hidden="true">—</span><span class="visually-hidden"> pending</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights" id="highlights" aria-labelledby="highlights-title">
+      <div class="shell">
+        <h2 id="highlights-title"><span aria-hidden="true">🔥</span> Highlights</h2>
+        <ol>
+          <li><strong>Training-Free Agentic Navigation.</strong> We <span class="highlight-accent">redesign how agents interact with the environment</span> so a pretrained frontier multimodal agent can apply its existing computer-use capabilities to embodied navigation. The same agent achieves strong performance across four benchmarks (RxR-CE, HM3Dv2 ObjectNav, GOAT-Bench, and HM-EQA) without navigation-specific training or fine-tuning.</li>
+          <li><strong>Game-Like 3D World Interaction.</strong> We enable agents to navigate by directly interacting with a continuously reconstructed 3D world, just like <span class="highlight-accent">operating 3D software or playing a video game.</span> Through flexible viewpoint control and visual pointing, agents can freely inspect the environment and select navigation targets.</li>
+          <li><strong>Generalist Navigation Capabilities.</strong> Our system supports <span class="highlight-accent">a broad range of open-ended navigation tasks</span>, going beyond conventional goal-reaching scenarios. It can execute diverse spatial instructions, such as circling around a table, stopping at precisely specified positions, and autonomously exploring previously unseen environments over long horizons.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="shell exploration" id="exploration" aria-labelledby="exploration-title">
+      <h2 id="exploration-title">Long-Horizon Autonomous Exploration Demos</h2>
+      <div class="replay-grid">
+        <article class="replay-preview">
+          <img src="assets/replay-preview.jpg" width="680" height="480" alt="3D view of the residence with the robot’s exploration route drawn in blue.">
+          <a class="button primary replay-link" aria-label="View 3D replay for the HM3D residence" aria-controls="replay-frame" data-scene="HM3D residence" href="viewer/demo.html?scene=hm3d&amp;v=agent-panel-3#00876-f01/full"><span class="play-mark" aria-hidden="true"></span>View 3D replay</a>
+        </article>
+        <article class="replay-preview">
+          <img src="assets/mp3d-replay-preview.jpg" width="680" height="480" alt="3D view of Matterport3D floor 2 with the robot’s exploration route drawn in blue.">
+          <a class="button primary replay-link" aria-label="View 3D replay for Matterport3D floor 2" aria-controls="replay-frame" data-scene="Matterport3D floor 2" href="viewer/demo.html?scene=mp3d&amp;v=agent-panel-3#full-p5wJjkQkbXX-floor-2"><span class="play-mark" aria-hidden="true"></span>View 3D replay</a>
+        </article>
+        <article class="replay-preview">
+          <img src="assets/mp3d-multi-floor-replay-preview.jpg" width="680" height="480" alt="3D view of the five-floor Matterport3D scene with the robot’s route highlighted through the stairways.">
+          <a class="button primary replay-link" aria-label="View 3D replay for the five-floor Matterport3D scene" aria-controls="replay-frame" data-scene="Matterport3D floors 1–5" href="viewer/demo.html?scene=mp3d-whole&amp;v=agent-panel-3#full-pRbA3pwrgk9-whole-scene"><span class="play-mark" aria-hidden="true"></span>View 3D replay</a>
+        </article>
+        <article class="replay-preview">
+          <img src="assets/mp3d-yqst-replay-preview.jpg?v=four-floor-angle-3" width="680" height="480" alt="3D view of the four-floor Matterport3D scene with the robot’s exploration route drawn in blue." loading="lazy">
+          <a class="button primary replay-link" aria-label="View 3D replay for the four-floor Matterport3D scene" aria-controls="replay-frame" data-scene="Matterport3D floors 1–4" href="viewer/demo.html?scene=mp3d-yqst&amp;v=agent-panel-3#full-yqstnuAEVhm-whole-scene"><span class="play-mark" aria-hidden="true"></span>View 3D replay</a>
+        </article>
+        <article class="replay-preview">
+          <img src="assets/mp3d-s9-replay-preview.jpg" width="680" height="480" alt="3D view of Matterport3D scene S9hNv5qa7GM with the exploration route across two floors." loading="lazy">
+          <a class="button primary replay-link" aria-label="View 3D replay for Matterport3D scene S9hNv5qa7GM" aria-controls="replay-frame" data-scene="Matterport3D S9hNv5qa7GM · floors 1–2" href="viewer/demo.html?scene=mp3d-s9&amp;v=agent-panel-3#full-S9hNv5qa7GM-whole-scene"><span class="play-mark" aria-hidden="true"></span>View 3D replay</a>
+        </article>
+        <article class="replay-preview">
+          <img src="assets/mp3d-qoiz-replay-preview.jpg" width="680" height="480" alt="3D view of Matterport3D scene qoiz87JEwZ2 with the exploration route across two floors." loading="lazy">
+          <a class="button primary replay-link" aria-label="View 3D replay for Matterport3D scene qoiz87JEwZ2" aria-controls="replay-frame" data-scene="Matterport3D qoiz87JEwZ2 · floors 1–2" href="viewer/demo.html?scene=mp3d-qoiz&amp;v=agent-panel-3#full-qoiz87JEwZ2-whole-scene"><span class="play-mark" aria-hidden="true"></span>View 3D replay</a>
+        </article>
+      </div>
+      <div class="replay-stage" id="replay-stage" hidden>
+        <div class="replay-surface">
+          <iframe class="replay-frame" id="replay-frame" title="3DWorld-Nav replay" inert hidden></iframe>
+          <div class="replay-placeholder" aria-hidden="true">
+            <img width="680" height="480" alt="">
+            <p>Loading 3D replay…</p>
+          </div>
+          <span class="visually-hidden" id="replay-status" role="status"></span>
+        </div>
+      </div>
+      <div class="replay-archive-link">
+        <a class="button" href="exploration/">View 38 paired comparisons with SuperNav <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="shell research-section" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+      <p class="method-summary">3DWorld-Nav uses pretrained frontier agents with their original model weights and harnesses. By changing how agents observe and act in the world, we recast embodied navigation as a software interaction task. Agents draw on their existing computer-use and 3D software skills to inspect the reconstructed scene from virtual viewpoints and point to destinations in rendered views. The navigation backend plans and executes each move, while new RGB-D observations continuously update the shared world.</p>
+      <img class="method-overview" src="assets/method-overview.webp" width="2400" height="1127" loading="lazy" decoding="async" alt="3DWorld-Nav’s closed loop. The agent adjusts its viewpoint and selects a goal in 3D, panoramic RGB-D observations update the reconstruction, and the robot follows a path planned in the same world.">
+    </section>
+
+    <section class="shell research-section results" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Main Results</h2>
+      <div class="benchmark-grid">
+        <article class="benchmark">
+          <h3>RxR-CE</h3>
+          <p class="benchmark-task">Language-guided navigation</p>
+          <dl class="benchmark-metrics">
+            <div class="benchmark-lead"><dt>Success rate</dt><dd>88.50%</dd></div>
+            <div><dt>SPL</dt><dd>65.22</dd></div>
+            <div><dt>nDTW</dt><dd>78.88</dd></div>
+            <div><dt>Navigation error</dt><dd>1.61 m</dd></div>
+          </dl>
+        </article>
+        <article class="benchmark">
+          <h3>HM3Dv2 ObjectNav</h3>
+          <p class="benchmark-task">Object-goal navigation</p>
+          <dl class="benchmark-metrics">
+            <div class="benchmark-lead"><dt>Success rate</dt><dd>89.70%</dd></div>
+            <div><dt>SPL</dt><dd>49.27</dd></div>
+          </dl>
+        </article>
+        <article class="benchmark">
+          <h3>GOAT-Bench</h3>
+          <p class="benchmark-task">Multi-goal navigation at 0.25 m</p>
+          <dl class="benchmark-metrics">
+            <div class="benchmark-lead"><dt>Subtask success</dt><dd>80.07%</dd></div>
+            <div><dt>SPL</dt><dd>60.70</dd></div>
+            <div><dt>Episode success</dt><dd>33.06%</dd></div>
+          </dl>
+        </article>
+        <article class="benchmark">
+          <h3>HM-EQA</h3>
+          <p class="benchmark-task">Embodied question answering</p>
+          <dl class="benchmark-metrics">
+            <div class="benchmark-lead"><dt>Answer accuracy</dt><dd>86.40%</dd></div>
+            <div><dt>Normalized steps</dt><dd>0.09</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+  </main>
+</body>
 </html>

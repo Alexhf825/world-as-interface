@@ -1,0 +1,7 @@
+Dataset attribution
+
+The original reference scenes, floor geometry and rendered observations in
+this material are from the Habitat-Matterport 3D Research Dataset (HM3D).
+
+Matterport End User License Agreement for Academic Use of Model Data
+https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data
