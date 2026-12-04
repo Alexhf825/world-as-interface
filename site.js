@@ -56,3 +56,28 @@ function loadReplay(event) {
 for (const link of document.querySelectorAll('.replay-link')) {
   link.addEventListener('click', loadReplay);
 }
+
+const copyBibtex = document.querySelector('#copy-bibtex');
+if (copyBibtex && navigator.clipboard?.writeText) {
+  const bibtex = document.querySelector('#bibtex-entry');
+  const citationStatus = document.querySelector('#citation-status');
+  let resetCopyLabel;
+
+  copyBibtex.hidden = false;
+  copyBibtex.addEventListener('click', async () => {
+    window.clearTimeout(resetCopyLabel);
+    try {
+      await navigator.clipboard.writeText(bibtex.textContent);
+      copyBibtex.textContent = 'Copied!';
+      citationStatus.textContent = 'BibTeX copied to the clipboard.';
+    } catch {
+      window.getSelection()?.selectAllChildren(bibtex);
+      copyBibtex.textContent = 'Copy manually';
+      citationStatus.textContent = 'BibTeX selected for manual copying.';
+    }
+    resetCopyLabel = window.setTimeout(() => {
+      copyBibtex.textContent = 'Copy BibTeX';
+      citationStatus.textContent = '';
+    }, 2000);
+  });
+}

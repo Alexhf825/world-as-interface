@@ -158,7 +158,6 @@ h1 {
   text-align: center;
   text-wrap: pretty;
 }
-.results { padding-block-end: clamp(2.5rem, 5vw, 4rem); }
 .benchmark-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -175,6 +174,23 @@ h1 {
 .benchmark-metrics dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .benchmark-metrics > .benchmark-lead { flex-direction: column-reverse; gap: .12rem; margin-bottom: .85rem; }
 .benchmark-lead dd { color: #4b7116; font-size: clamp(1.65rem, 2.9vw, 2rem); line-height: 1.1; letter-spacing: -.045em; }
+
+.citation { padding-block-end: clamp(2.5rem, 5vw, 4rem); }
+.citation-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.citation h2 { margin: 0; text-align: start; }
+.citation-copy { color: var(--body); border-color: var(--rule); background: #fff; }
+.citation-copy[hidden] { display: none; }
+.citation-copy:hover { background: #f7f7f7; }
+.citation pre {
+  margin: 1rem 0 0;
+  padding: clamp(.9rem, 3vw, 1.5rem);
+  border-radius: .6rem;
+  background: #f7f7f7;
+  font: .9rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.citation code { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .replay-link, .replay-frame:not([hidden]), .replay-placeholder { transition: none; }

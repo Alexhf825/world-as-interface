@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#ffffff">
   <title>World as Interface · 3DWorld-Nav</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=research-sections-6">
+  <link rel="stylesheet" href="styles.css?v=citation">
   <link rel="stylesheet" href="page-transition.css">
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=citation"></script>
 </head>
 <body>
   <main>
@@ -145,6 +145,23 @@
       </div>
     </section>
 
+    <section class="shell research-section citation" id="citation" aria-labelledby="citation-title">
+      <div class="citation-heading">
+        <h2 id="citation-title">Citation</h2>
+        <button class="button citation-copy" id="copy-bibtex" type="button" hidden>Copy BibTeX</button>
+      </div>
+      <pre><code id="bibtex-entry">@misc{liu2026worldinterfaceunlockingfrontier,
+  title         = {World as Interface: Unlocking Frontier Agents for Embodied Navigation
+                   through Interactive {3D} Worlds},
+  author        = {Haifei Liu and Peiyao Zhao and Shuhan Guo and Yaqing Wang},
+  year          = {2026},
+  eprint        = {2612.05553},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.05553}
+}</code></pre>
+      <span class="visually-hidden" id="citation-status" role="status"></span>
+    </section>
   </main>
 </body>
 </html>
