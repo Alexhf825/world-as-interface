@@ -1,6 +1,7 @@
 const viewer = document.querySelector('#replay-frame');
 const stage = document.querySelector('#replay-stage');
 const placeholder = stage.querySelector('.replay-placeholder img');
+const placeholderStatus = stage.querySelector('.replay-placeholder p');
 const loadingStatus = document.querySelector('#replay-status');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let selected;
@@ -38,15 +39,23 @@ function loadReplay(event) {
     placeholder.src = preview.currentSrc || preview.src;
 
     const url = new URL(link.href);
-    url.searchParams.set('embed', String(++requestId));
-    viewer.src = url.href;
+    const replayRequest = ++requestId;
+    url.searchParams.set('embed', String(replayRequest));
     stage.hidden = false;
     viewer.hidden = false;
-    loadingStatus.textContent = 'Loading 3D replay…';
-
-    // Let the player show its own status if loading takes unusually long.
+    loadingStatus.textContent = placeholderStatus.textContent = 'Loading 3D replay…';
     window.clearTimeout(fallbackTimer);
-    fallbackTimer = window.setTimeout(revealReplay, 30000);
+
+    // Attach the frame to the layout before the viewer measures its canvas.
+    window.requestAnimationFrame(() => {
+      if (requestId !== replayRequest) return;
+      viewer.src = url.href;
+      fallbackTimer = window.setTimeout(() => {
+        const viewport = viewer.contentDocument?.querySelector('#viewport');
+        if (viewport?.hasAttribute('data-layout-ready')) revealReplay();
+        else loadingStatus.textContent = placeholderStatus.textContent = 'Still loading 3D replay…';
+      }, 30000);
+    });
   }
 
   stage.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'auto' : 'smooth' });

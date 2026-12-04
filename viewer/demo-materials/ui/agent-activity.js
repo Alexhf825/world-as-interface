@@ -41,11 +41,20 @@
 
   function sync() {
     const replay = window.evaluationDebug;
-    const data = replay?.fullData;
-    if (!data?.timeline) {
-      if (loading.hasAttribute('data-replay-error')) showEmbeddedReplay();
+    const canvas = replay?.renderer.domElement;
+    const width = viewport.clientWidth;
+    const height = viewport.clientHeight;
+    const layoutReady = Boolean(canvas && width && height && canvas.clientWidth === width && canvas.clientHeight === height
+      && Math.abs(replay.camera.aspect - width / height) < .01);
+    viewport.toggleAttribute('data-layout-ready', layoutReady);
+
+    if (loading.hasAttribute('data-replay-error') || (!loading.hidden && replay?.diagnostics.errors.length)) {
+      showEmbeddedReplay();
       return;
     }
+
+    const data = replay?.fullData;
+    if (!data?.timeline) return;
     const scene = scenes[data.case_id];
     if (!scene) return;
 
@@ -63,7 +72,8 @@
       currentScene = scene;
     }
 
-    if (scene.whole_building && loading.hidden && replay.model && replay.model !== framedBuilding && data.points.length) {
+    const modelReady = layoutReady && replay.model && loading.hidden;
+    if (scene.whole_building && modelReady && replay.model !== framedBuilding && data.points.length) {
       frameBuilding(replay, data.points);
       framedBuilding = replay.model;
     }
@@ -76,7 +86,7 @@
       previous = message;
     }
 
-    if (replay.model && loading.hidden && !viewport.hasAttribute('data-reveal-pending')) showEmbeddedReplay();
+    if (modelReady && !viewport.hasAttribute('data-reveal-pending')) showEmbeddedReplay();
   }
 
   progress.addEventListener('input', sync);
