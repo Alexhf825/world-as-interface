@@ -210,9 +210,12 @@ h1 {
   .replay-grid { grid-template-columns: 1fr; gap: 1.4rem; }
 }
 
+@media (max-width: 810px) {
+  .replay-frame:not([hidden]) { height: 59rem; }
+}
+
 @media (max-width: 560px) {
   .shell { width: calc(100% - 2rem); }
-  .replay-frame:not([hidden]) { height: 59rem; }
 }
 
 @media (max-width: 480px) {
